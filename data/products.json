@@ -1,0 +1,24 @@
+[
+  {
+    "id": "1",
+    "title": "Hollow Knight",
+    "description": "Juego indie de acción y exploración",
+    "code": "HK001",
+    "price": 10.5,
+    "status": true,
+    "stock": 20,
+    "category": "Metroidvania",
+    "thumbnails": ["hk1.jpg"]
+  },
+  {
+    "id": "2",
+    "title": "Celeste",
+    "description": "Juego de plataformas",
+    "code": "CL002",
+    "price": 9.99,
+    "status": true,
+    "stock": 15,
+    "category": "Plataformas",
+    "thumbnails": ["celeste.jpg"]
+  }
+]

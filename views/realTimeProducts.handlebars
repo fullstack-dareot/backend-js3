@@ -1,0 +1,26 @@
+<h1>Real Time Products</h1>
+<a href="/">Ir al Home</a>
+
+<section>
+  <h2>Crear producto (envía por WebSocket)</h2>
+  <form id="productForm">
+    <input name="title" placeholder="Título" required />
+    <input name="price" placeholder="Precio" type="number" step="0.01" required />
+    <input name="stock" placeholder="Stock" type="number" required />
+    <button type="submit">Crear</button>
+  </form>
+</section>
+
+<section>
+  <h2>Lista de productos (se actualiza automáticamente)</h2>
+  <ul id="productsList">
+    {{#each products}}
+      <li data-id="{{this.id}}"><strong>{{this.title}}</strong> - ${{this.price}} (stock: {{this.stock}})
+        <button class="deleteBtn" data-id="{{this.id}}">Eliminar</button>
+      </li>
+    {{/each}}
+  </ul>
+</section>
+
+<script src="/socket.io/socket.io.js"></script>
+<script src="/js/realtime.js"></script>

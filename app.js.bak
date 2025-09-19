@@ -1,0 +1,57 @@
+import express from "express";
+import { engine } from "express-handlebars";
+import { Server } from "socket.io";
+import http from "http";
+import productsRouter from "./routes/products.router.js";
+import cartsRouter from "./routes/carts.router.js";
+import ProductManager from "./managers/ProductManager.js";
+
+const app = express();
+const server = http.createServer(app);
+const io = new Server(server);
+
+const productManager = new ProductManager("./data/products.json");
+
+app.use(express.json());
+app.use(express.urlencoded({ extended: true }));
+
+// Handlebars setup
+app.engine("handlebars", engine());
+app.set("view engine", "handlebars");
+app.set("views", "./views");
+
+// Routes
+app.use("/api/products", productsRouter);
+app.use("/api/carts", cartsRouter);
+
+app.get("/home", async (req, res) => {
+  const products = await productManager.getProducts();
+  res.render("home", { title: "Home", products });
+});
+
+app.get("/realtimeproducts", async (req, res) => {
+  const products = await productManager.getProducts();
+  res.render("realTimeProducts", { title: "Productos en tiempo real", products });
+});
+
+// Socket.io logic
+io.on("connection", async (socket) => {
+  console.log("Cliente conectado");
+
+  socket.on("newProduct", async (data) => {
+    await productManager.addProduct(data);
+    const products = await productManager.getProducts();
+    io.emit("updateProducts", products);
+  });
+
+  socket.on("deleteProduct", async (title) => {
+    await productManager.deleteProductByTitle(title);
+    const products = await productManager.getProducts();
+    io.emit("updateProducts", products);
+  });
+});
+
+const PORT = 8080;
+server.listen(PORT, () => {
+  console.log(`Servidor escuchando en http://localhost:${PORT}`);
+});
